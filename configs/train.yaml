@@ -1,5 +1,5 @@
 # Main training configuration.
-experiment_name: kaggle-image-cnn
+experiment_name: flower-image-classification
 seed: 42
 device: auto
 
@@ -30,7 +30,7 @@ monitor_mode: max
 mlflow:
   enabled: true
   tracking_uri: ./experiments/mlruns
-  experiment_name: kaggle-image-cnn-v6
+  experiment_name: flower-image-classification-v1
 
 tuning:
   n_trials: 40
@@ -40,7 +40,7 @@ tuning:
   num_workers_per_trial: 1
   max_worker_restarts: 3
   max_failed_trials: 10
-  study_name: kaggle-image-cnn-tuning
+  study_name: image-classification-tuning
   journal_path: experiments/optuna.log
   # The number of epochs to train for each trial during hyperparameter tuning.
   epochs: 10
