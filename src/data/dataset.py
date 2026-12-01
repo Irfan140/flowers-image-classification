@@ -148,7 +148,10 @@ def _load_kaggle_secret() -> None:
     for variable in ("KAGGLE_USERNAME", "KAGGLE_KEY"):
         if os.getenv(variable, "").upper().startswith("YOUR_"):
             os.environ.pop(variable, None)
-    if token or not os.getenv("KAGGLE_KERNEL_RUN_TYPE"):
+    running_on_kaggle = bool(
+        os.getenv("KAGGLE_KERNEL_RUN_TYPE") or os.getenv("KAGGLE_URL_BASE")
+    )
+    if token or not running_on_kaggle:
         return
     try:
         from kaggle_secrets import UserSecretsClient

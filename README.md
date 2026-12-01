@@ -47,7 +47,7 @@ For local use, copy `.env.example` to `.env`. Keep real credentials in `.env` on
 Copy-Item .env.example .env
 ```
 
-`KAGGLE_API_TOKEN` is needed when downloading data through the Kaggle API. An attached Kaggle dataset input does not require that token at notebook runtime.
+The pipeline downloads the dataset configured in `configs/data.yaml` when it cannot find the files locally. On Kaggle, keep internet enabled; you do not need to attach the dataset as a notebook input. If Kaggle requires API authentication, add a Kaggle API token as a notebook secret named `KAGGLE_API_TOKEN`; the downloader retrieves it automatically when needed. For local runs, set `KAGGLE_API_TOKEN` in `.env`.
 
 For DagsHub, use the MLflow URL shown in the DagsHub repository's **Remote** settings:
 
@@ -66,24 +66,20 @@ The notebook clones this GitHub repository, installs dependencies, configures Da
 
 ### Option A: Kaggle CLI upload
 
-1. Install and authenticate the Kaggle CLI on your computer with `kaggle auth login` or `KAGGLE_API_TOKEN`.
-2. Check `kaggle/kernel-metadata.json`. It currently enables GPU and internet and attaches `irfan140/5-flowers`. Update the Kaggle kernel `id` for your account and `dataset_sources` if you change the dataset.
-3. From the project root, upload without starting the run:
+1. Install the Kaggle CLI and authenticate it on your computer with `kaggle auth login` or `KAGGLE_API_TOKEN`.
+2. Check `kaggle/kernel-metadata.json`. It enables GPU and internet but does not attach a dataset; the code downloads the dataset ID from `configs/data.yaml`. Update the Kaggle kernel `id` for your account if needed.
+3. From the project root, run `python run_kaggle.py`. It uploads the notebook and starts it on Kaggle using the configured accelerator. Kaggle's `NvidiaTeslaT4` machine shape provides two T4 GPUs.
 
-   ```powershell
-   kaggle kernels push -p .\kaggle --no-run
-   ```
+4. In the Kaggle notebook settings, attach `DAGSHUB_TOKEN` under **Add-ons → Secrets**. If the Kaggle CLI requires authentication to download the configured dataset, also add and attach `KAGGLE_API_TOKEN` with a token generated from your Kaggle account's API settings.
 
-4. Open the uploaded notebook on Kaggle, attach `DAGSHUB_TOKEN` under **Add-ons → Secrets**, then run it.
-
-The CLI uses `kernel-metadata.json` for GPU, internet, and dataset settings. Kaggle Secrets are configured in the website, not in the metadata file. If Windows Application Control blocks `kaggle.exe`, use Option B or ask your administrator to allow the CLI.
+The CLI uses `kernel-metadata.json` for GPU and internet settings. Kaggle Secrets are configured in the website, not in the metadata file. If Windows Application Control blocks `kaggle.exe`, use Option B or ask your administrator to allow the CLI.
 
 ### Option B: Kaggle website import
 
 1. Open the Kaggle Notebook editor and select **File → Import Notebook**.
 2. Import `kaggle/kaggle_train.ipynb` from your computer.
-3. In notebook settings, enable **GPU** and **Internet**, and attach `irfan140/5-flowers` as an input. Importing the `.ipynb` does not apply the separate `kernel-metadata.json` settings.
-4. Under **Add-ons → Secrets**, add and attach `DAGSHUB_TOKEN` with your DagsHub access token.
+3. In notebook settings, enable **GPU** and **Internet**. Importing the `.ipynb` does not apply the separate `kernel-metadata.json` settings.
+4. Under **Add-ons → Secrets**, add and attach `DAGSHUB_TOKEN` with your DagsHub access token. If the Kaggle CLI requires authentication to download the configured dataset, also add and attach `KAGGLE_API_TOKEN` with a token generated from your Kaggle account's API settings.
 5. Confirm the GitHub clone URL and DagsHub username/repository in the notebook match your accounts, then choose **Run All**.
 
 The notebook's training cell runs the parallel tuning stage and then the final DDP training stage:

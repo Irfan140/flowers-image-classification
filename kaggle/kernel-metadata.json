@@ -8,7 +8,7 @@
   "enable_gpu": true,
   "enable_internet": true,
   "machine_shape": "NvidiaTeslaT4",
-  "dataset_sources": ["irfan140/5-flowers"],
+  "dataset_sources": [],
   "competition_sources": [],
   "kernel_sources": []
 }
