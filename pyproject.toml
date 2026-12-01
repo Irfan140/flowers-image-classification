@@ -1,0 +1,27 @@
+[project]
+name = "training-pipeline"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Irfan Mehmud", email = "irfanmehmud140@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "kaggle>=2.2.4",
+    "mlflow>=3.18.0",
+    "optuna>=5.1.0",
+    "pyyaml>=6.0.4",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+]
+
+[project.scripts]
+training-pipeline = "training_pipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+url = "https://download.pytorch.org/whl/cpu"

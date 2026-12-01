@@ -1,0 +1,14 @@
+{
+  "id": "irfan140/kaggle-image-classifier",
+  "title": "Kaggle Image Classifier Training",
+  "code_file": "kaggle_train.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": ["irfan140/5-flowers"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

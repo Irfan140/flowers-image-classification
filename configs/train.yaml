@@ -1,0 +1,55 @@
+# Main training configuration.
+experiment_name: kaggle-image-cnn
+seed: 42
+device: auto
+
+distributed:
+  enabled: true
+  use_all_gpus: true
+  batch_size_mode: global
+
+data_config: configs/data.yaml
+model_config: configs/model.yaml
+
+epochs: 30
+batch_size: 128
+learning_rate: 1.0e-3
+weight_decay: 1.0e-4
+loss: cross_entropy
+optimizer: adamw
+mixed_precision: true
+grad_clip_norm: 1.0
+
+output_dir: outputs
+checkpoint_dir: outputs/checkpoints
+checkpoint_every: 5
+resume: null
+monitor_metric: val_accuracy
+monitor_mode: max
+
+mlflow:
+  enabled: true
+  tracking_uri: ./experiments/mlruns
+  experiment_name: kaggle-image-cnn-v6
+
+tuning:
+  n_trials: 40
+  parallel_trials: true
+  gpu_ids: auto
+  max_parallel_trials: null
+  num_workers_per_trial: 1
+  max_worker_restarts: 3
+  max_failed_trials: 10
+  study_name: kaggle-image-cnn-tuning
+  journal_path: experiments/optuna.log
+  # The number of epochs to train for each trial during hyperparameter tuning.
+  epochs: 10
+  timeout_seconds: null
+  best_params_path: experiments/best_params.json
+  learning_rate_min: 1.0e-4
+  learning_rate_max: 1.0e-2
+  batch_sizes: [32, 64, 128]
+  dropout_min: 0.1
+  dropout_max: 0.5
+  weight_decay_min: 1.0e-6
+  weight_decay_max: 1.0e-3

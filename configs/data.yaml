@@ -1,0 +1,13 @@
+# Set this to the Kaggle dataset page ID: owner/dataset-slug.
+kaggle_dataset: irfan140/5-flowers
+data_dir: data/kaggle/5-flowers
+kaggle_data_dir: /kaggle/input/5-flowers
+kaggle_download_dir: /kaggle/working/data/5-flowers
+kaggle_output_dir: /kaggle/working/outputs
+auto_download: true
+image_size: 128
+image_channels: 3
+validation_split: 0.1
+test_split: 0.1
+num_workers: 1
+pin_memory: true
