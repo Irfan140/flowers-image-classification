@@ -1,8 +1,8 @@
-# Kaggle Image Classification Pipeline
+# Five-Flowers Image Classification
 
-A modular PyTorch CNN pipeline for image classification. It downloads or reads a Kaggle image dataset, tunes hyperparameters with Optuna, trains a model, saves checkpoints, and logs runs to local MLflow or DagsHub.
+A modular PyTorch CNN project for classifying flower images. It downloads or reads the configured Kaggle dataset, tunes hyperparameters with Optuna, trains a model, saves checkpoints, and logs runs to local MLflow or DagsHub.
 
-The current configuration uses [your 5 Flowers dataset](https://www.kaggle.com/datasets/irfan140/5-flowers). Change the Kaggle ID in `configs/data.yaml` to use another compatible dataset.
+The current configuration uses the [5-Flowers Dataset](https://www.kaggle.com/datasets/irfan140/5-flowers), a cleaned copy published for reproducible training in the Training-pipeline project. Its original source is the [Flowers Dataset by imsparsh](https://www.kaggle.com/datasets/imsparsh/flowers-dataset). The dataset is licensed CC0-1.0 (public domain). Change the Kaggle ID in `configs/data.yaml` to use another compatible dataset.
 
 ## GPU and training modes
 
@@ -16,9 +16,32 @@ The pipeline uses one GPU per Optuna trial during tuning. After tuning, `train.p
 
 The default config runs 40 trials with ten epochs per trial. On a two-GPU Kaggle runtime, 20 trials run on each GPU, then the final 30-epoch run uses both GPUs. During final training, rank zero prints loss and validation metrics after every epoch; Optuna trial output is unchanged. The configured batch size is treated as the total batch across GPUs, so the tuned batch size is preserved for final training. Trial workers share an Optuna journal under `experiments/optuna.log`. Run `tune.py` directly; do not launch it with `torchrun`.
 
-## Dataset format
+## The 5-Flowers dataset
 
-The loader expects labeled images arranged in class folders:
+The dataset contains JPG images in five classes:
+
+- Daisy (`daisy`)
+- Dandelion (`dandelion`)
+- Rose (`rose`)
+- Sunflower (`sunflower`)
+- Tulip (`tulip`)
+
+Each class has its own folder. The class-folder layout can be loaded directly with PyTorch `ImageFolder`, Keras `image_dataset_from_directory`, or this project's loader:
+
+```text
+flowers/
+  daisy/*.jpg
+  dandelion/*.jpg
+  rose/*.jpg
+  sunflower/*.jpg
+  tulip/*.jpg
+```
+
+For a simple experiment, an 80/20 train/validation split and image sizes of 128×128 or 224×224 are good starting points. This project defaults to 128×128 and reserves separate 10% validation and 10% test holdouts for an unsplit dataset, giving an 80/10/10 split. Adjust `image_size`, `validation_split`, and `test_split` in `configs/data.yaml` as needed.
+
+## Accepted dataset layouts
+
+The loader also accepts explicit train, validation, and test folders:
 
 ```text
 dataset/
