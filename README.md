@@ -68,7 +68,7 @@ The notebook clones this GitHub repository, installs dependencies, configures Da
 
 1. Install the Kaggle CLI and authenticate it on your computer with `kaggle auth login` or `KAGGLE_API_TOKEN`.
 2. Check `kaggle/kernel-metadata.json`. It enables GPU and internet but does not attach a dataset; the code downloads the dataset ID from `configs/data.yaml`. Update the Kaggle kernel `id` for your account if needed.
-3. From the project root, run `python run_kaggle.py`. It uploads the notebook and starts it on Kaggle using the configured accelerator. Kaggle's `NvidiaTeslaT4` machine shape provides two T4 GPUs.
+3. From the project root, run `./run_kaggle.py`. It uploads the notebook and starts it on Kaggle using the configured accelerator. Kaggle's `NvidiaTeslaT4` machine shape provides two T4 GPUs.
 
 4. In the Kaggle notebook settings, attach `DAGSHUB_TOKEN` under **Add-ons → Secrets**. If the Kaggle CLI requires authentication to download the configured dataset, also add and attach `KAGGLE_API_TOKEN` with a token generated from your Kaggle account's API settings.
 
