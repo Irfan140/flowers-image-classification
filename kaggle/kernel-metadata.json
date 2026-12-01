@@ -1,6 +1,6 @@
 {
   "id": "irfan140/kaggle-image-classifier",
-  "title": "Kaggle Image Classifier Training",
+  "title": "Kaggle Image Classifier",
   "code_file": "kaggle_train.ipynb",
   "language": "python",
   "kernel_type": "notebook",
