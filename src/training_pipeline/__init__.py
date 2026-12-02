@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from training-pipeline!")
+"""Package marker for the local project build."""

@@ -19,7 +19,6 @@ Root entry points are `train.py`, `tune.py`, and `evaluate.py`. Keep implementat
 - `python train.py --config configs/train.yaml` runs training with configured settings.
 - `python tune.py --config configs/train.yaml` runs Optuna tuning and then final training.
 - `python evaluate.py --config configs/train.yaml --checkpoint outputs/checkpoints/best.pth` evaluates a saved checkpoint.
-- `docker build -f Dockerfile.train -t training-pipeline .` builds the optional local image.
 - `python -m compileall train.py tune.py evaluate.py src` checks Python syntax without starting training.
 
 Run commands from the repository root. Adjust dataset paths and run settings in `configs/data.yaml`, `configs/model.yaml`, and `configs/train.yaml` rather than hard-coding them in modules.

@@ -139,7 +139,7 @@ Tuning uses the shared Optuna journal at `experiments/optuna.log`. If a Kaggle s
 torchrun --standalone --nproc_per_node=2 train.py --config configs/train.yaml
 ```
 
-The equivalent helper is `bash scripts/run_distributed.sh --config configs/train.yaml`. DDP uses `DistributedSampler`; only rank 0 logs to MLflow and saves checkpoints. Since `distributed.use_all_gpus` is enabled by default, `python train.py` also launches DDP automatically when more than one GPU is visible. Pass `--no-ddp` to force one GPU.
+DDP uses `DistributedSampler`; only rank 0 logs to MLflow and saves checkpoints. Since `distributed.use_all_gpus` is enabled by default, `python train.py` also launches DDP automatically when more than one GPU is visible. Pass `--no-ddp` to force one GPU.
 
 To tune on multiple GPUs, then run final training with DDP on two GPUs:
 
@@ -166,17 +166,3 @@ Checkpoints are saved under `outputs/checkpoints/`:
 - `checkpoint_epoch_N.pth` every five epochs
 
 Local MLflow metadata is in `experiments/mlflow.db`; artifacts are in `experiments/mlruns`. Set `MLFLOW_TRACKING_URI` to the DagsHub URL for future remote runs. The tracker logs parameters, per-epoch metrics, and the best checkpoint. Existing local runs stay local unless migrated or rerun against DagsHub.
-
-## Optional local Docker run
-
-```powershell
-docker build -f Dockerfile.train -t training-pipeline .
-$projectPath = (Get-Location).Path.Replace('\', '/')
-docker run --rm --shm-size=1g --env-file .env `
-  --mount "type=bind,source=$projectPath/data,target=/app/data" `
-  --mount "type=bind,source=$projectPath/outputs,target=/app/outputs" `
-  --mount "type=bind,source=$projectPath/experiments,target=/app/experiments" `
-  training-pipeline
-```
-
-Omit `--gpus all` on a machine without Docker GPU support; `device: auto` falls back to CPU. The shared-memory setting supports the configured data-loader workers.
