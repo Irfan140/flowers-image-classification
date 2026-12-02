@@ -70,7 +70,6 @@ def objective(trial: Any, config: Mapping[str, Any]) -> float:
         enabled=bool(tracker_config.get("enabled", True)),
         tracking_uri=tracker_config.get("tracking_uri"),
         experiment_name=f"{tracker_config.get('experiment_name', 'kaggle-image-cnn')}-tuning",
-        run_name=f"trial-{trial.number}",
     )
     gpu_id = os.getenv("TUNING_GPU_ID")
     if not gpu_id:
