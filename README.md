@@ -85,25 +85,13 @@ The DagsHub token needs write access to the repository. In Kaggle, store it as a
 
 ## Run on Kaggle
 
-The notebook clones this GitHub repository, installs dependencies, configures DagsHub, then runs parallel Optuna trials followed by multi-GPU final training. Kaggle must be able to clone the GitHub repo; make it public or set up GitHub authentication separately. Select a two-GPU accelerator in the Kaggle notebook settings when available; the CLI metadata requests the T4 x2 machine shape.
-
-### Option A: Kaggle CLI upload
-
-1. Install the Kaggle CLI and authenticate it on your computer with `kaggle auth login` or `KAGGLE_API_TOKEN`.
-2. Check `kaggle/kernel-metadata.json`. It enables GPU and internet but does not attach a dataset; the code downloads the dataset ID from `configs/data.yaml`. Update the Kaggle kernel `id` for your account if needed.
-3. From the project root, run `./run_kaggle.py`. It uploads the notebook and starts it on Kaggle using the configured accelerator. Kaggle's `NvidiaTeslaT4` machine shape provides two T4 GPUs.
-
-4. In the Kaggle notebook settings, attach `DAGSHUB_TOKEN` under **Add-ons → Secrets**. If the Kaggle CLI requires authentication to download the configured dataset, also add and attach `KAGGLE_API_TOKEN` with a token generated from your Kaggle account's API settings.
-
-The CLI uses `kernel-metadata.json` for GPU and internet settings. Kaggle Secrets are configured in the website, not in the metadata file. If Windows Application Control blocks `kaggle.exe`, use Option B or ask your administrator to allow the CLI.
-
-### Option B: Kaggle website import
+The notebook clones this GitHub repository, installs dependencies, reads the configured dataset, runs parallel Optuna trials, then performs multi-GPU final training. Kaggle must be able to clone the GitHub repo; make it public or configure GitHub authentication for the notebook.
 
 1. Open the Kaggle Notebook editor and select **File → Import Notebook**.
 2. Import `kaggle/kaggle_train.ipynb` from your computer.
-3. In notebook settings, enable **GPU** and **Internet**. Importing the `.ipynb` does not apply the separate `kernel-metadata.json` settings.
-4. Under **Add-ons → Secrets**, add and attach `DAGSHUB_TOKEN` with your DagsHub access token. If the Kaggle CLI requires authentication to download the configured dataset, also add and attach `KAGGLE_API_TOKEN` with a token generated from your Kaggle account's API settings.
-5. Confirm the GitHub clone URL and DagsHub username/repository in the notebook match your accounts, then choose **Run All**.
+3. In notebook settings, enable **Internet** and select the **GPU T4 x2** accelerator.
+4. Under **Add-ons → Secrets**, attach `DAGSHUB_TOKEN` with your DagsHub access token. If Kaggle requires API authentication to download the dataset, also attach a `KAGGLE_API_TOKEN` secret.
+5. Confirm the GitHub clone URL and DagsHub username/repository in the notebook, then choose **Run All**.
 
 The notebook's training cell runs the parallel tuning stage and then the final DDP training stage:
 
